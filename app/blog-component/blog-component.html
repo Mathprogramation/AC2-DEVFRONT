@@ -1,0 +1,35 @@
+<div>
+    <h1>POSTS DA SEMANA</h1>
+    
+@for (post of posts; track post) {
+  <div class="post">
+    <h2>{{ post.titulo }}</h2>
+    <p><strong>Autor:</strong> {{ post.autor }}</p>
+    <p><strong>Data:</strong> {{ post.data }}</p>
+    <p>{{ post.conteudo }}</p>
+
+    <button class="like-button" (click)="curtir(post)">
+      {{ post.curtido ? '❤️' : '🤍' }} Curtir
+    </button>
+    <span>{{ post.curtidas }} curtidas</span>
+
+    <div class="comentarios">
+      <h4>Comentários:</h4>
+      <ul>
+        @for (comentario of post.comentarios; track comentario) {
+          <li>{{ comentario }}</li>
+        } @empty {
+          <li>Seja o primeiro a comentar</li>
+        }
+      </ul>
+
+      <input [(ngModel)]="post.novoComentario" placeholder="Escreva um comentário">
+      <button (click)="comentar(post)">Comentar</button>
+    </div>
+</div>
+}
+
+
+
+
+

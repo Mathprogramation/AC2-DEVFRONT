@@ -1,0 +1,158 @@
+
+/* cartão do post */
+.post {
+  border: 1px solid #e6e6e6;
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 16px;
+  background: #ffffff;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.post:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+}
+
+/* título e textos */
+.post h2 {
+  margin: 0 0 8px 0;
+  font-size: 1.25rem;
+}
+
+.post p {
+  margin: 6px 0;
+  color: #333;
+  line-height: 1.45;
+  word-wrap: break-word;
+}
+
+.post p strong { color: #222; }
+
+/* área de ações (Curtir + contador) */
+.post > button,
+.post > span {
+  vertical-align: middle;
+}
+.like-button {
+  appearance: none;
+  border: none;
+  background: transparent;
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: 6px;
+  transition: background 0.2s ease;
+}
+
+.like-button:hover {
+  background: #f2f2f2;
+}
+
+.like-button:focus {
+  outline: none;
+}
+
+.like-button.liked {
+  color: #e53935;
+}
+
+
+.post button:hover {
+  filter: brightness(0.95);
+}
+
+.post span {
+  font-size: 0.95rem;
+  color: #666;
+}
+
+/* seção de comentários */
+.comentarios {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed #efefef;
+}
+
+.comentarios h4 {
+  margin: 0 0 8px 0;
+  font-size: 1rem;
+}
+
+/* lista de comentários */
+.comentarios ul {
+  list-style: disc;
+  padding-left: 18px;
+  margin: 0 0 8px 0;
+}
+
+.comentarios li {
+  margin-bottom: 6px;
+  padding: 8px;
+  background: #fafafa;
+  border-radius: 6px;
+  border: 1px solid #f1f1f1;
+  font-size: 0.95rem;
+}
+
+/* campo de input + botão de comentar alinhados */
+.comentarios .new-comment {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.comentarios input {
+  flex: 1;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #d0d0d0;
+  font-size: 0.95rem;
+  outline: none;
+}
+
+.comentarios input:focus {
+  box-shadow: 0 0 0 3px rgba(25,118,210,0.08);
+  border-color: #1976d2;
+}
+
+.comentarios button {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: none;
+  background: #2e7d32;
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.comentarios button:hover {
+  filter: brightness(0.95);
+}
+
+/* mensagem para nenhum comentário */
+.comentarios li.empty {
+  list-style: none;
+  background: transparent;
+  padding: 0;
+  color: #777;
+  font-style: italic;
+}
+
+/* responsivo */
+@media (max-width: 600px) {
+  .post {
+    padding: 12px;
+  }
+
+  .comentarios .new-comment {
+    flex-direction: column;
+  }
+
+  .comentarios button {
+    width: 100%;
+  }
+}
+
+
