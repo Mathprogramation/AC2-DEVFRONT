@@ -1,0 +1,40 @@
+<h2>Cadastrar Nova Tarefa</h2>
+
+<form (ngSubmit)="cadastrar()" #form="ngForm">
+  <div>
+    <label for="nome">Nome da Tarefa:</label>
+    <input
+      type="text"
+      id="nome"
+      name="nome"
+      [(ngModel)]="novaTarefa.nome"
+      required
+      placeholder="Digite o nome da tarefa"
+    />
+  </div>
+
+  <div>
+    <label for="descricao">Descrição:</label>
+    <textarea
+      id="descricao"
+      name="descricao"
+      [(ngModel)]="novaTarefa.descricao"
+      placeholder="Descreva a tarefa"
+    ></textarea>
+  </div>
+
+  <div>
+    <label for="data">Data:</label>
+    <input
+      type="date"
+      id="data"
+      name="data"
+      [(ngModel)]="novaTarefa.data"
+      required
+    />
+  </div>
+
+  <button type="submit">Cadastrar</button>
+</form>
+
+

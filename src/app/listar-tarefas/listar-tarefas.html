@@ -1,0 +1,22 @@
+<h2>Lista de Tarefas</h2>
+
+<ul>
+  @for (t of tarefas; track t.id) {
+    <li>
+      <span [style.text-decoration]="t.concluido ? 'line-through' : 'none'">
+        {{ t.nome }} - {{ t.descricao }} ({{ t.data }})
+      </span>
+
+      @if (!t.concluido) {
+        <button (click)="marcarComoConcluido(t.id)">Concluir</button>
+      } @else {
+        <span>✅ Concluída</span>
+      }
+
+      <button (click)="remover(t.id)">Remover</button>
+    </li>
+  } @empty {
+    <p>Nenhuma tarefa cadastrada.</p>
+  }
+</ul>
+
